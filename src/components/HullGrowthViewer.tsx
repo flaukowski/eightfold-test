@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Layers, Dna, Play, GitBranch, ShieldCheck, Info } from 'lucide-react';
+import { Dna, GitBranch, ShieldCheck, Info } from 'lucide-react';
 
 export const HullGrowthViewer: React.FC = () => {
   const [armConfig, setArmConfig] = useState<number>(8);

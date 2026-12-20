@@ -3,3 +3,6 @@ flight/target/
 charter/build/
 charter/out/
 charter/cache/
+bazel-*
+node_modules/
+dist/

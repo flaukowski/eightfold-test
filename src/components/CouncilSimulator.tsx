@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Cpu, RefreshCw, Radio, Sparkles, HelpCircle, ChevronRight } from 'lucide-react';
+import { Cpu, RefreshCw, Radio, Sparkles } from 'lucide-react';
 
 interface Beacon {
   id: string;
@@ -21,7 +21,7 @@ const WHISPER_RAD = 0.25;
 
 export const CouncilSimulator: React.FC = () => {
   const [beacons, setBeacons] = useState<Beacon[]>(INITIAL_BEACONS);
-  const [shots, setShots] = useState<number>(4096);
+  const [shots] = useState<number>(4096);
   const [seed, setSeed] = useState<number>(8);
   const [isComputing, setIsComputing] = useState<boolean>(false);
 

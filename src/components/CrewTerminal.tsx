@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Anchor, ShieldCheck, UserCheck, Key, FileCode, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Anchor, UserCheck, Key, FileCode, CheckCircle2 } from 'lucide-react';
 
 interface Berth {
   arm: number;

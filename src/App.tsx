@@ -2,28 +2,21 @@ import React, { useState } from 'react';
 import {
   Compass,
   Cpu,
-  Layers,
   Terminal,
-  Shield,
   Dna,
   Anchor,
   Play,
-  CheckCircle2,
-  ExternalLink,
+  Share2,
+  Star,
   ChevronRight,
   Sparkles,
-  GitBranch,
-  Code2,
-  Activity,
-  Zap,
-  Globe,
-  Radio,
-  BookOpen
+  Activity
 } from 'lucide-react';
 import { ShipCanvas } from './components/ShipCanvas';
 import { CouncilSimulator } from './components/CouncilSimulator';
 import { HullGrowthViewer } from './components/HullGrowthViewer';
 import { CrewTerminal } from './components/CrewTerminal';
+import { SocialShareModal } from './components/SocialShareModal';
 
 interface LanguagePillar {
   id: string;
@@ -97,6 +90,7 @@ const PILLARS: LanguagePillar[] = [
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'simulation' | 'council' | 'hull' | 'charter'>('simulation');
   const [makeRunning, setMakeRunning] = useState<boolean>(false);
+  const [shareModalOpen, setShareModalOpen] = useState<boolean>(false);
   const [makeOutput, setMakeOutput] = useState<string[]>([
     'make: ready. Press "Execute Voyage" to run the 5-language pipeline.',
   ]);
@@ -172,16 +166,24 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-4 text-xs font-mono">
+          <div className="flex items-center gap-2 sm:gap-3 text-xs font-mono">
             <button
-              onClick={() => {
-                const el = document.getElementById('systems-lab');
-                el?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="px-3 py-1.5 rounded-lg border border-ocean-800 bg-ocean-900/60 hover:bg-ocean-800 text-slate-300 transition-colors"
+              onClick={() => setShareModalOpen(true)}
+              className="px-3 py-1.5 rounded-lg border border-ocean-800 bg-ocean-900/60 hover:bg-ocean-800 text-slate-300 transition-colors flex items-center gap-1.5"
+              aria-label="Share project"
             >
-              Systems Lab
+              <Share2 className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="hidden sm:inline">Share</span>
             </button>
+            <a
+              href="https://github.com/kannaka-labs/eightfold"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 rounded-lg border border-ocean-800 bg-ocean-900/60 hover:bg-ocean-800 text-slate-300 transition-colors flex items-center gap-1.5"
+            >
+              <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+              <span className="hidden sm:inline">Star</span>
+            </a>
             <button
               onClick={() => {
                 const el = document.getElementById('pipeline');
@@ -190,7 +192,7 @@ export const App: React.FC = () => {
               className="px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/30 transition-all flex items-center gap-1.5"
             >
               <Terminal className="w-3.5 h-3.5" />
-              <span>Make Voyage</span>
+              <span>make voyage</span>
             </button>
           </div>
         </div>
@@ -457,6 +459,9 @@ export const App: React.FC = () => {
           </div>
         </div>
       </footer>
+
+      {/* Social Share & Press Kit Modal */}
+      <SocialShareModal isOpen={shareModalOpen} onClose={() => setShareModalOpen(false)} />
     </div>
   );
 };

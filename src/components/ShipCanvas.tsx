@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Play, RotateCcw, Compass, Gauge, Zap, Target } from 'lucide-react';
+import { RotateCcw, Compass, Gauge, Zap, Target } from 'lucide-react';
 
 interface ShipState {
   x: number;
