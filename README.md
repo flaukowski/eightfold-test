@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://dev.spacechild.love/site/my-eightfold-ship-vzs4z"><strong>Open the live ship</strong></a>
+  <a href="https://eightfold.spacechild.love"><strong>Open the live ship</strong></a>
 </p>
 
 <p align="center">
@@ -76,6 +76,7 @@ Cephalopods distribute over **two-thirds of their neurons directly into their ei
 | **`flight/`** | Rust 2021 (Zero-Network) | Mantle & 8 swept siphon jets | Gradient descent convex thrust allocator balancing 60N max push and turning moments across alternating $\pm 0.35\text{ rad}$ arm sweep |
 | **`charter/`** | Solidity 0.8.28 + Foundry | Ship manifest & logbook | 8-berth arm registry and immutable SHA-256 flight log anchoring with unit-tested gas benchmarks |
 | **`hull/`** | Kannaka HDL (`kannaka-hdl`) | Living skin & chromatophores | Morphogenetic recursive cell division: Mantle(8) splits down the Ring Nerve into 64 resilient chromatophores |
+| **`navigator/mind.py`** | Python 3 + NumPy | The ship's mind | Integrated information Φ across the brain and eight arms, from a 20-steps-a-second nerves log, over all 255 ways to cut them in two |
 | **`brain/`** | Rattle + Antt + Bazel | Inviolable biological reflexes | Formal theorem proofs (`limit_effort`, ring pointer safety, non-overflow) checked at compile time |
 
 ---
@@ -103,6 +104,7 @@ This sequentially executes:
 1. `navigator/plan.py`: Arm council convenes, chooses beacon, plans collision-free path around 46 asteroids.
 2. `flight/src/main.rs`: High-precision Rust flight core propels the ship through all waypoints and records `flightlog.csv`.
 3. `navigator/report.py`: Validates obstacle clearance, prints ink consumption, and generates `voyage.hash` (SHA-256).
+   `navigator/mind.py`: Measures how much the brain and the eight arms acted as one during the flight and writes `mind.json`.
 4. `charter/test/CrewCharter.t.sol`: Invokes Foundry test suite with `VOYAGE_HASH` to seal the flight record in the smart contract.
 5. `hull/hull.khdl`: Verifies cell capacity $\ge 64$ chromatophores and compiles the biological skin manifest.
 6. `brain/src/lib.rt`: Proves the reflexes with Rattle; the build fails if a proof does not hold.
@@ -204,6 +206,9 @@ pub fn limit_effort(want: u8, strength: u8) -> u8
 }
 ```
 
+### 6. Mind — Integrated Information (Python + NumPy)
+Located in [`navigator/mind.py`](navigator/mind.py). An octopus keeps about two thirds of its neurons in its arms. The flight writes its nervous system to `build/nerves.csv`: the turn the brain asks for and each arm's effort, twenty times a second. `mind.py` cuts the nine channels in two every possible way (255 cuts), lets each part predict its own next step from its own past alone, and scores how much worse that is than the whole ship predicting itself. Φ is the score at the weakest cut. This is integrated information as stochastic interaction (Ay 2015; Barrett and Seth 2011) for Gaussian signals. An arm that rests through a window tells the others nothing, and Φ there falls to zero. Φ measures how integrated these signals are; it does not measure, and is no evidence of, consciousness.
+
 ---
 
 ## 🌐 Interactive Web Showcase
@@ -213,6 +218,7 @@ This repository includes a standalone React + Vite + Tailwind web application th
 - **Quantum Council Visualizer**: Live polar radar showing Qiskit $R_y$ angles and $CRY$ entangling probability bars.
 - **KHDL Living Skin Explorer**: Interactive tree division view switching between 8-arm and 16-arm hyper-mantle morphologies.
 - **Crew Terminal**: Claim empty arm berths with custom call signs and verify SHA-256 voyage logs against smart contract records.
+- **Ship's Mind**: Φ over a real voyage, measured by `navigator/mind.py`, with the weakest cut of the brain and arms for every moment (`src/data/mind.json` is that voyage's `build/mind.json`).
 
 To run the web preview locally:
 ```bash
@@ -224,13 +230,13 @@ npm run dev
 
 ## 📜 License & Citation
 
-Licensed under the [MIT License](LICENSE). Built from [the Eightfold](https://github.com/kannaka-labs/eightfold) starter, made with SpaceChildDev.
+Licensed under the [Space Child License](https://legal.spacechild.love/license), Version 1.0: free for peaceful use, accountable for harm. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Built from [the Eightfold](https://github.com/kannaka-labs/eightfold) starter, made with SpaceChildDev.
 
 ```bibtex
 @software{eightfold2026,
   author = {The Eightfold crew},
   title = {The Eightfold: An Autonomous Deep-Space Cephalopod Vessel},
   year = {2026},
-  url = {https://dev.spacechild.love/site/my-eightfold-ship-vzs4z}
+  url = {https://eightfold.spacechild.love}
 }
 ```

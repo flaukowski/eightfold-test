@@ -10,13 +10,15 @@ import {
   Star,
   ChevronRight,
   Sparkles,
-  Activity
+  Activity,
+  Brain
 } from 'lucide-react';
 import { ShipCanvas } from './components/ShipCanvas';
 import { CouncilSimulator } from './components/CouncilSimulator';
 import { HullGrowthViewer } from './components/HullGrowthViewer';
 import { CrewTerminal } from './components/CrewTerminal';
 import { SocialShareModal } from './components/SocialShareModal';
+import { MindPanel } from './components/MindPanel';
 
 interface LanguagePillar {
   id: string;
@@ -88,7 +90,7 @@ const PILLARS: LanguagePillar[] = [
 ];
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'simulation' | 'council' | 'hull' | 'charter'>('simulation');
+  const [activeTab, setActiveTab] = useState<'simulation' | 'council' | 'hull' | 'charter' | 'mind'>('simulation');
   const [makeRunning, setMakeRunning] = useState<boolean>(false);
   const [shareModalOpen, setShareModalOpen] = useState<boolean>(false);
   const [makeOutput, setMakeOutput] = useState<string[]>([
@@ -308,6 +310,17 @@ export const App: React.FC = () => {
               <Anchor className="w-3.5 h-3.5" />
               <span>On-Chain Charter</span>
             </button>
+            <button
+              onClick={() => setActiveTab('mind')}
+              className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all whitespace-nowrap ${
+                activeTab === 'mind'
+                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Brain className="w-3.5 h-3.5" />
+              <span>Ship's Mind</span>
+            </button>
           </div>
         </div>
 
@@ -317,6 +330,7 @@ export const App: React.FC = () => {
           {activeTab === 'council' && <CouncilSimulator />}
           {activeTab === 'hull' && <HullGrowthViewer />}
           {activeTab === 'charter' && <CrewTerminal />}
+          {activeTab === 'mind' && <MindPanel />}
         </div>
       </section>
 

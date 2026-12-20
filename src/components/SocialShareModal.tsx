@@ -24,7 +24,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({ isOpen, onCl
 
   if (!isOpen) return null;
 
-  const pageUrl = 'https://dev.spacechild.love/site/my-eightfold-ship-vzs4z';
+  const pageUrl = 'https://eightfold.spacechild.love';
   const shareTitle = 'The Eightfold — An eight-armed spacecraft built like an octopus. One voyage, five languages (Qiskit, Rust, Solidity, KHDL, Rattle).';
   const tweetText = encodeURIComponent(`${shareTitle}\n\nExplore the polyglot cybernetic architecture: ${pageUrl}\n#QuantumComputing #RustLang #Solidity #Robotics`);
   const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
